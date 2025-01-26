@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:ason/utils/pallet.dart';
 import 'package:flutter/cupertino.dart';
@@ -15,17 +16,16 @@ import '../home/home_screen.dart';
 import 'delete_account_controller.dart';
 
 class VerifyDeleteAccount extends StatefulWidget {
-final  SharedPreferences pref = Get.find();
+  final SharedPreferences pref = Get.find();
 
-   VerifyDeleteAccount({super.key});
+  VerifyDeleteAccount({super.key});
 
   @override
   State<VerifyDeleteAccount> createState() => _VerifyDeleteAccountState();
 }
 
 class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
-
-    DeleteAccountController controller = Get.put(DeleteAccountController());
+  DeleteAccountController controller = Get.put(DeleteAccountController());
   Timer? _timer;
   Duration _duration = const Duration(minutes: 5);
   TextEditingController otpController = TextEditingController();
@@ -77,13 +77,13 @@ class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
     return Scaffold(
       backgroundColor: bgGreyColor,
       appBar: AppBar(
-      backgroundColor: CupertinoColors.black,
-      title: Text(
-        'Delete Account',
-        style: titleMediumText(context).copyWith(color: Colors.white),
+        backgroundColor: CupertinoColors.black,
+        title: Text(
+          'Delete Account',
+          style: titleMediumText(context).copyWith(color: Colors.white),
+        ),
+        centerTitle: true,
       ),
-      centerTitle: true,
-    ),
       // AppBar(
       //
       //         backgroundColor: Colors.black,
@@ -119,18 +119,18 @@ class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
       // ),
       body: SingleChildScrollView(
         child: Padding(
-          padding:  EdgeInsets.all(16.0.r),
+          padding: EdgeInsets.all(16.0.r),
           child: Column(
             children: [
               space2,
-             Image.asset('assets/images/ason_text_logo.png',
-                      height: 55.h,
-                    ),
+              Image.asset(
+                'assets/images/ason_text_logo.png',
+                height: 55.h,
+              ),
               space2,
               space1,
               space1,
-              optFields(isDark, isMidnight, isAmerica, isNeutral, isOcean,
-                  isWolverine, context),
+              optFields(isDark, isMidnight, isAmerica, isNeutral, isOcean, isWolverine, context),
             ],
           ),
         ),
@@ -138,8 +138,7 @@ class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
     );
   }
 
-  Column optFields(bool isDark, bool isMidnight, bool isAmerica, bool isNeutral,
-      bool isOcean, bool isWolverine, BuildContext context) {
+  Column optFields(bool isDark, bool isMidnight, bool isAmerica, bool isNeutral, bool isOcean, bool isWolverine, BuildContext context) {
     return Column(
       children: [
         space2,
@@ -175,6 +174,7 @@ class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
             onPressed: () async {
               if (otpController.text.length == 6) {
                 await controller.deleteAccount(otpController.text);
+                // await controller.sendDeleteAccountOTP();
               }
             },
             style: ElevatedButton.styleFrom(
@@ -214,10 +214,7 @@ class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
         space2,
         Text.rich(TextSpan(
             text: 'Code is valid for 5 minutes.\n',
-            style: TextStyle(
-                fontSize: 13.sp,
-                color: isDark || isMidnight ? Colors.white : Colors.black,
-                height: 1.2.h),
+            style: TextStyle(fontSize: 13.sp, color: isDark || isMidnight ? Colors.white : Colors.black, height: 1.2.h),
             children: const [])),
         space2,
         space2,
@@ -232,10 +229,7 @@ class _VerifyDeleteAccountState extends State<VerifyDeleteAccount> {
           },
           child: Text(
             'Cancel',
-            style: TextStyle(
-                fontSize: 13.sp,
-                color: isDark || isMidnight ? Colors.white : Colors.black,
-                height: 1.2.h),
+            style: TextStyle(fontSize: 13.sp, color: isDark || isMidnight ? Colors.white : Colors.black, height: 1.2.h),
           ),
         ),
       ],

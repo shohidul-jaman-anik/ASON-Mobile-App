@@ -1,3 +1,4 @@
+import 'package:ason/screens/history/controller/history_controller.dart';
 import 'package:ason/utils/http_client.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,7 +16,7 @@ import 'constants.dart';
 Future<void> init() async {
   // Core
   final sharedPreferences = await SharedPreferences.getInstance();
-  Get.lazyPut(() => sharedPreferences);
+  Get.lazyPut(() => sharedPreferences, fenix: true);
   Get.lazyPut(
     () => HttpClient(
       appBaseUrl: ApiConstants.baseUrl,
@@ -30,22 +31,20 @@ Future<void> init() async {
   );
   Get.lazyPut(
     () => ChatRepo(apiClient: Get.find(), sharedPreferences: sharedPreferences),
+    fenix: true,
   );
   Get.lazyPut(
-    () => ForgotpasswordRepo(
-        apiClient: Get.find(), sharedPreferences: sharedPreferences),
+    () => ForgotpasswordRepo(apiClient: Get.find(), sharedPreferences: sharedPreferences),
   );
   Get.lazyPut(
-    () => ContactUsRepo(
-        apiClient: Get.find(), sharedPreferences: sharedPreferences),
+    () => ContactUsRepo(apiClient: Get.find(), sharedPreferences: sharedPreferences),
   );
   Get.lazyPut(
-    () => Chathistoryrepo(
-        apiClient: Get.find(), sharedPreferences: sharedPreferences),
+    () => Chathistoryrepo(apiClient: Get.find(), sharedPreferences: sharedPreferences),
+    fenix: true,
   );
   Get.lazyPut(
-    () => FeedbackRepo(
-        apiClient: Get.find(), sharedPreferences: sharedPreferences),
+    () => FeedbackRepo(apiClient: Get.find(), sharedPreferences: sharedPreferences),
   );
 
   //  Partner repo
@@ -53,7 +52,8 @@ Future<void> init() async {
   // [Controller]
   // Auth controller
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
+  Get.lazyPut(() => HistoryController(), fenix: true);
 
-    Get.lazyPut(() => ModelController(sharedPreferences: Get.find() ));
+  Get.lazyPut(() => ModelController(sharedPreferences: Get.find()));
   //  Partner controller
 }

@@ -1,3 +1,4 @@
+import 'package:ason/screens/auth/controller/auth_controller.dart';
 import 'package:ason/utils/pallet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,15 +18,15 @@ import 'nav_bar/gnav.dart';
 class HomeController extends GetxController {
   var currentIndex = 0.obs;
 
-      HistoryController historyController = Get.put(HistoryController());
-      ChatController chatController = Get.put(ChatController());
+  HistoryController historyController = Get.put(HistoryController());
+  ChatController chatController = Get.put(ChatController());
   void changeTab(int index) {
     currentIndex.value = index; // Assuming the history tab is at index 1
     // if (chatController.isAiTyping.value) {
     //   historyController.fetchLlamaHistory();
     //   historyController.fetchGemmaHistory();
     // }
-    }
+  }
 }
 
 // ignore: must_be_immutable
@@ -73,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onWillPop: () async {
                           return false; // Prevent back navigation
                         },
-                        child:  const ChatScreen()),
+                        child: const ChatScreen()),
                     const HistoryScreen(),
                     const FavoritePage(),
                     AccountScreen(
@@ -82,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 )),
             bottomNavigationBar: Container(
+              width: 1.sw,
               padding: EdgeInsets.only(
                 bottom: MediaQuery.of(context).padding.bottom,
               ),
@@ -106,98 +108,112 @@ class _HomeScreenState extends State<HomeScreen> {
                   )
                 ],
               ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 15.0.w,
+              child: SizedBox(
+                height: 55.h,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 15.0.w,
+                      ),
+                      child: Obx(() {
+                        if (controller.currentIndex.value == 1) {
+                          controller.historyController.llamaChatHistory();
+                        }
+                        return GNav(
+                          gap: controller.currentIndex.value == 2 ? 2 : 8,
+                          activeColor: isMidnight ? Colors.white : Colors.black,
+                          tabMargin: EdgeInsets.symmetric(vertical: 5.h),
+                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                          duration: const Duration(milliseconds: 400),
+                          tabBackgroundColor: isMidnight ? midnightBoxColor : Colors.grey[100]!,
+                          color: Colors.white,
+                          tabs: [
+                            GButton(
+                              leading: Image.asset(
+                                color: controller.currentIndex.value == 0
+                                    ? isMidnight
+                                        ? Colors.white
+                                        : Colors.black
+                                    : isNeutral
+                                        ? Colors.black
+                                        : isWolverine
+                                            ? wolverineYellow
+                                            : Colors.white,
+                                "assets/images/Chat1.png",
+                                height: 30.h,
+                                width: 30.w,
+                              ),
+                              text: 'Chat',
+                            ),
+                            GButton(
+                              leading: Image.asset(
+                                "assets/images/history.png",
+                                height: 30.h,
+                                width: 30.w,
+                                color: controller.currentIndex.value == 1
+                                    ? isMidnight
+                                        ? Colors.white
+                                        : Colors.black
+                                    : isNeutral
+                                        ? Colors.black
+                                        : isWolverine
+                                            ? wolverineYellow
+                                            : Colors.white,
+                              ),
+                              text: 'History',
+                            ),
+                            GButton(
+                              leading: Image.asset(
+                                "assets/images/heart_icon.png",
+                                height: 30.h,
+                                width: 30.w,
+                                color: controller.currentIndex.value == 2
+                                    ? isMidnight
+                                        ? Colors.white
+                                        : Colors.black
+                                    : isNeutral
+                                        ? Colors.black
+                                        : isWolverine
+                                            ? wolverineYellow
+                                            : Colors.white,
+                              ),
+                              text: 'Favorites',
+                            ),
+                            GButton(
+                              leading: Image.asset(
+                                "assets/images/profile.png",
+                                height: 25.0.h,
+                                width: 25.w,
+                                color: controller.currentIndex.value == 3
+                                    ? isMidnight
+                                        ? Colors.white
+                                        : Colors.black
+                                    : isNeutral
+                                        ? Colors.black
+                                        : isWolverine
+                                            ? wolverineYellow
+                                            : Colors.white,
+                              ),
+                              text: 'Account',
+                            ),
+                          ],
+                          selectedIndex: controller.currentIndex.value,
+                          onTabChange: (index) {
+                            hideKeyboard(context);
+                            controller.changeTab(index);
+                            if (index == 1) {
+                              // HistoryController historyController = Get.find();
+                              historyController.fetchLlamaHistory();
+                            }
+                          },
+                        );
+                      }),
+                    ),
+                  ),
                 ),
-                child: Obx(() {
-                  return GNav(
-                    gap: 8,
-                    activeColor: isMidnight ? Colors.white : Colors.black,
-                    tabMargin: EdgeInsets.symmetric(vertical: 5.h),
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                    duration: const Duration(milliseconds: 400),
-                    tabBackgroundColor:
-                        isMidnight ? midnightBoxColor : Colors.grey[100]!,
-                    color: Colors.white,
-                    tabs: [
-                      GButton(
-                        leading: Image.asset(
-                          color: controller.currentIndex.value == 0
-                              ? isMidnight
-                                  ? Colors.white
-                                  : Colors.black
-                              : isNeutral
-                                  ? Colors.black
-                                  : isWolverine
-                                      ? wolverineYellow
-                                      : Colors.white,
-                          "assets/images/Chat1.png",
-                          height: 30.h,
-                          width: 30.w,
-                        ),
-                        text: 'Chat',
-                      ),
-                      GButton(
-                        leading: Image.asset(
-                          "assets/images/history.png",
-                          height: 30.h,
-                          width: 30.w,
-                          color: controller.currentIndex.value == 1
-                              ? isMidnight
-                                  ? Colors.white
-                                  : Colors.black
-                              : isNeutral
-                                  ? Colors.black
-                                  : isWolverine
-                                      ? wolverineYellow
-                                      : Colors.white,
-                        ),
-                        text: 'History',
-                      ),
-                      GButton(
-                        leading: Image.asset(
-                          "assets/images/heart_icon.png",
-                          height: 30.h,
-                          width: 30.w,
-                          color: controller.currentIndex.value == 2
-                              ? isMidnight
-                                  ? Colors.white
-                                  : Colors.black
-                              : isNeutral
-                                  ? Colors.black
-                                  : isWolverine
-                                      ? wolverineYellow
-                                      : Colors.white,
-                        ),
-                        text: 'Favorites',
-                      ),
-                      GButton(
-                        leading: Image.asset(
-                          "assets/images/profile.png",
-                          height: 25.0.h,
-                          width: 25.w,
-                          color: controller.currentIndex.value == 3
-                              ? isMidnight
-                                  ? Colors.white
-                                  : Colors.black
-                              : isNeutral
-                                  ? Colors.black
-                                  : isWolverine
-                                      ? wolverineYellow
-                                      : Colors.white,
-                        ),
-                        text: 'Account',
-                      ),
-                    ],
-                    selectedIndex: controller.currentIndex.value,
-                    onTabChange: (index) {
-                      hideKeyboard(context);
-                      controller.changeTab(index);
-                    },
-                  );
-                }),
               ),
             ),
           );

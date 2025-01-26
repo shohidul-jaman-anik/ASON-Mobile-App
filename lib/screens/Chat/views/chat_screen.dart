@@ -1,3 +1,4 @@
+import 'package:ason/screens/auth/controller/auth_controller.dart';
 import 'package:ason/utils/pallet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
@@ -9,6 +10,7 @@ import '../../../theme/theme_controller.dart';
 import '../../../utils/common_utils.dart';
 import '../../../utils/text_formatter.dart';
 import '../../../utils/text_styles.dart';
+import '../../history/controller/history_controller.dart';
 import '../../home/home_screen.dart';
 import '../controller/chat_controller.dart';
 
@@ -111,6 +113,15 @@ class ChatScreen extends StatelessWidget {
           appBar: AppBar(
             automaticallyImplyLeading: false,
             backgroundColor: CupertinoColors.black,
+            leading: IconButton(
+              icon: const Icon(
+                Icons.swipe_down_outlined,
+                color: Colors.white,
+              ),
+              onPressed: () {
+                chatController.scrollToBottom();
+              },
+            ),
             title: Text(
               'Chat',
 
@@ -135,23 +146,30 @@ class ChatScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(15.0),
                 child: InkWell(
-                    onTap: () {
+                    onTap: () async {
                       // if (historyController.ifAnyDeleteButtonOpen()) {
                       //   historyController.closeAllSlidable();
                       //   return;
                       // } else {
-                        HomeController controller = Get.find();
-                        ChatController chatController = Get.find();
-                        chatController.removeAllMessages();
-                        controller.changeTab(0);
-                        currentSessionId = null;
+                      HomeController controller = Get.find();
+                      ChatController chatController = Get.find();
+                      HistoryController historyController = Get.find();
+                      chatController.removeAllMessages();
+                      controller.changeTab(0);
+                      currentSessionId = null;
+                      historyController.isLoading.value = true;
+                      //  chat.isLlama.value?
+                      await historyController.fetchLlamaHistory();
+                      historyController.update();
+                      // await  historyController.fetchGemmaHistory();
+                      historyController.isLoading.value = false;
                       // }
                     },
                     child: Image.asset(
                       'assets/images/new_chat_icon.png',
                     )),
               ),
-              SizedBox(
+              const SizedBox(
                 width: 7,
               ),
             ],
@@ -161,123 +179,128 @@ class ChatScreen extends StatelessWidget {
               FocusScope.of(context).requestFocus(FocusNode());
             },
             child: Container(
-              padding: const EdgeInsets.only(top: 15),
-              color: bgGreyColor,
+              padding: const EdgeInsets.only(top: 0),
+              decoration: BoxDecoration(
+                // radius of the chat screen
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(20.r),
+                  bottomRight: Radius.circular(20.r),
+                ),
+                color: bgGreyColor,
+              ),
               child: Column(
                 children: [
                   Expanded(
                     child: Obx(() {
                       i++;
                       print('frequency $i');
-                      return (chatController.isLlama.value
-                              ? chatController.llamaMessages.isEmpty
-                              : chatController.gemmaMessages.isEmpty)
+                      return (chatController.isLlama.value ? chatController.llamaMessages.isEmpty : chatController.gemmaMessages.isEmpty)
                           ? Center(
                               child: Image.asset(
-                                isDark
-                                    ? 'assets/images/ason_logo.png'
-                                    : "assets/images/ason_logo.png",
+                                isDark ? 'assets/images/ason_logo.png' : "assets/images/ason_logo.png",
                                 width: 100.w,
                                 height: 100.h,
                                 color: blackColor,
                               ),
                             )
-                          : ListView.builder(
-                              controller: chatController.scrollController,
-                              itemCount: chatController.isLlama.value
-                                  ? chatController.llamaMessages.length
-                                  : chatController.gemmaMessages.length,
-                              itemBuilder: (context, index) {
-                                return Obx(() {
-                                  final message = chatController.isLlama.value
-                                      ? chatController.llamaMessages[index]
-                                      : chatController.gemmaMessages[index];
-                                  return Align(
-                                    alignment: message.isUser
-                                        ? Alignment.centerRight
-                                        : Alignment.centerLeft,
-                                    child: Container(
-                                      margin: EdgeInsets.symmetric(
-                                          vertical: 5.h, horizontal: 10.w),
-                                      padding: const EdgeInsets.all(15),
-                                      decoration: BoxDecoration(
-                                        color: message.isUser
-                                            ? isDark
-                                                ? whiteColor
-                                                // const Color(0xFF201F1F)
-                                                : blackColor
-                                            // const Color(0Xffececec)
-                                            : whiteColor,
-                                        borderRadius:
-                                            BorderRadius.circular(10.r),
-                                      ),
-                                      // decoration: BoxDecoration(
-                                      //   color: isSpartan
-                                      //       ? message.isUser
-                                      //           ? Colors.black
-                                      //           : spartanGreen
-                                      //       : isWolverine
-                                      //           ? message.isUser
-                                      //               ? wolverineBlue
-                                      //               : wolverineYellow
-                                      //           : isOcean
-                                      //               ? message.isUser
-                                      //                   ? oceanLight
-                                      //                   : oceanPurple
-                                      //               : isNeutral
-                                      //                   ? message.isUser
-                                      //                       ? neutralOrange
-                                      //                       : neutralGreen
-                                      //                   : isAmerica
-                                      //                       ? message.isUser
-                                      //                           ? americaRed
-                                      //                           : americaBlue
-                                      //                       : isDark
-                                      //                           ? message.isUser ==
-                                      //                                   false
-                                      //                               ? const Color(
-                                      //                                   0xFF201F1F)
-                                      //                               : Colors
-                                      //                                   .grey[300]
-                                      //                           : isMidnight ==
-                                      //                                   false
-                                      //                               ? message.isUser ==
-                                      //                                       false
-                                      //                                   ? Colors.grey[
-                                      //                                       300]
-                                      //                                   : const Color(
-                                      //                                       0xFF201F1F)
-                                      //                               : message
-                                      //                                       .isUser
-                                      //                                   ? midnightTextFieldColor
-                                      //                                   : midnightBoxColor,
-                                      //   borderRadius: BorderRadius.circular(10),
-                                      // ),
-                                      child: FormattedTextWidget(
-                                          formattedText: message.text,
-                                          defaultStyle: TextStyle(
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 14.sp,
-                                            color: isSpartan
-                                                ? blackColor
-                                                : isOcean
+                          : Padding(
+                              padding: const EdgeInsets.only(left: 10, right: 10, bottom: 4),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.only(
+                                  bottomLeft: Radius.circular(10.r),
+                                  bottomRight: Radius.circular(10.r),
+                                ),
+                                child: ListView.builder(
+                                  controller: chatController.scrollController,
+                                  itemCount: chatController.isLlama.value ? chatController.llamaMessages.length : chatController.gemmaMessages.length,
+                                  itemBuilder: (context, index) {
+                                    return Obx(() {
+                                      final message =
+                                          chatController.isLlama.value ? chatController.llamaMessages[index] : chatController.gemmaMessages[index];
+                                      return Align(
+                                        alignment: message.isUser ? Alignment.centerRight : Alignment.centerLeft,
+                                        child: Container(
+                                          margin: EdgeInsets.symmetric(vertical: 5.h, horizontal: 0.w),
+                                          padding: const EdgeInsets.all(15),
+                                          decoration: BoxDecoration(
+                                            color: message.isUser
+                                                ? isDark
                                                     ? whiteColor
-                                                    : isNeutral
+                                                    // const Color(0xFF201F1F)
+                                                    : blackColor
+                                                // const Color(0Xffececec)
+                                                : whiteColor,
+                                            borderRadius: BorderRadius.circular(10.r),
+                                          ),
+                                          // decoration: BoxDecoration(
+                                          //   color: isSpartan
+                                          //       ? message.isUser
+                                          //           ? Colors.black
+                                          //           : spartanGreen
+                                          //       : isWolverine
+                                          //           ? message.isUser
+                                          //               ? wolverineBlue
+                                          //               : wolverineYellow
+                                          //           : isOcean
+                                          //               ? message.isUser
+                                          //                   ? oceanLight
+                                          //                   : oceanPurple
+                                          //               : isNeutral
+                                          //                   ? message.isUser
+                                          //                       ? neutralOrange
+                                          //                       : neutralGreen
+                                          //                   : isAmerica
+                                          //                       ? message.isUser
+                                          //                           ? americaRed
+                                          //                           : americaBlue
+                                          //                       : isDark
+                                          //                           ? message.isUser ==
+                                          //                                   false
+                                          //                               ? const Color(
+                                          //                                   0xFF201F1F)
+                                          //                               : Colors
+                                          //                                   .grey[300]
+                                          //                           : isMidnight ==
+                                          //                                   false
+                                          //                               ? message.isUser ==
+                                          //                                       false
+                                          //                                   ? Colors.grey[
+                                          //                                       300]
+                                          //                                   : const Color(
+                                          //                                       0xFF201F1F)
+                                          //                               : message
+                                          //                                       .isUser
+                                          //                                   ? midnightTextFieldColor
+                                          //                                   : midnightBoxColor,
+                                          //   borderRadius: BorderRadius.circular(10),
+                                          // ),
+                                          child: FormattedTextWidget(
+                                              formattedText: message.text,
+                                              defaultStyle: TextStyle(
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 14.sp,
+                                                color: isSpartan
+                                                    ? blackColor
+                                                    : isOcean
                                                         ? whiteColor
-                                                        : isAmerica
-                                                            ? blackColor
-                                                            : message.isUser
-                                                                ? isDark
-                                                                    ? blackColor
-                                                                    : whiteColor
-                                                                : isDark
-                                                                    ? whiteColor
-                                                                    : blackColor,
-                                          )),
-                                    ),
-                                  );
-                                });
-                              },
+                                                        : isNeutral
+                                                            ? whiteColor
+                                                            : isAmerica
+                                                                ? blackColor
+                                                                : message.isUser
+                                                                    ? isDark
+                                                                        ? blackColor
+                                                                        : whiteColor
+                                                                    : isDark
+                                                                        ? whiteColor
+                                                                        : blackColor,
+                                              )),
+                                        ),
+                                      );
+                                    });
+                                  },
+                                ),
+                              ),
                             );
                     }),
                   ),
@@ -327,12 +350,9 @@ class ChatScreen extends StatelessWidget {
                               },
                               textInputAction: TextInputAction.send,
                               onSubmitted: (value) {
-                                if (chatController
-                                        .messageController.text.isNotEmpty &&
-                                    !chatController.isTyping.value) {
+                                if (chatController.messageController.text.isNotEmpty && !chatController.isTyping.value) {
                                   chatController.isLlama.value
-                                      ? chatController.sendMessageToLlama(
-                                          chatController.messageController.text)
+                                      ? chatController.sendMessageToLlama(chatController.messageController.text)
                                       : chatController.sendMessageToGemma(
                                           chatController.messageController.text,
                                         );
@@ -342,16 +362,10 @@ class ChatScreen extends StatelessWidget {
                               decoration: InputDecoration(
                                 hintText: 'Search anything',
                                 hintStyle: normalText.copyWith(
-                                  color: isDark || isMidnight
-                                      ? whiteColor
-                                      : blackColor,
+                                  color: isDark || isMidnight ? whiteColor : blackColor,
                                 ),
-                                border: OutlineInputBorder(
-                                    borderSide: BorderSide.none,
-                                    borderRadius: BorderRadius.circular(10)),
-                                focusedBorder: OutlineInputBorder(
-                                    borderSide: BorderSide.none,
-                                    borderRadius: BorderRadius.circular(10)),
+                                border: OutlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.circular(10)),
+                                focusedBorder: OutlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.circular(10)),
                                 filled: true,
                                 fillColor: whiteColor,
                               ),
@@ -374,31 +388,19 @@ class ChatScreen extends StatelessWidget {
                                     onTap: chatController.isAiTyping.value
                                         ? () {
                                             print('Ai typing');
-                                            chatController.isAiTyping.value =
-                                                false;
+                                            chatController.isAiTyping.value = false;
                                             chatController.stop();
                                           }
                                         : () {
-                                            if (chatController.messageController
-                                                .text.isNotEmpty) {
+                                            if (chatController.messageController.text.isNotEmpty) {
                                               chatController.isLlama.value
-                                                  ? chatController
-                                                      .sendMessageToLlama(
-                                                          chatController
-                                                              .messageController
-                                                              .text)
-                                                  : chatController
-                                                      .sendMessageToGemma(
-                                                      chatController
-                                                          .messageController
-                                                          .text,
+                                                  ? chatController.sendMessageToLlama(chatController.messageController.text)
+                                                  : chatController.sendMessageToGemma(
+                                                      chatController.messageController.text,
                                                     );
-                                              chatController
-                                                  .clearMessageController();
-                                              chatController.isAiTyping.value =
-                                                  true;
-                                              FocusManager.instance.primaryFocus
-                                                  ?.unfocus();
+                                              chatController.clearMessageController();
+                                              chatController.isAiTyping.value = true;
+                                              FocusManager.instance.primaryFocus?.unfocus();
                                             }
                                           },
                                     // onTap: chatController.isTyping.value
@@ -469,8 +471,7 @@ class TypingIndicator extends StatefulWidget {
   _TypingIndicatorState createState() => _TypingIndicatorState();
 }
 
-class _TypingIndicatorState extends State<TypingIndicator>
-    with SingleTickerProviderStateMixin {
+class _TypingIndicatorState extends State<TypingIndicator> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<int> _animation;
 
@@ -496,8 +497,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
       animation: _animation,
       builder: (context, child) {
         String dots = '.' * _animation.value;
-        return Text('inso is thinking$dots',
-            style: const TextStyle(color: Colors.grey));
+        return Text('inso is thinking$dots', style: const TextStyle(color: Colors.grey));
       },
     );
   }

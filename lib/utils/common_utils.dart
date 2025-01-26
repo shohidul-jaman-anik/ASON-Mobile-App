@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ason/utils/text_styles.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -117,4 +119,29 @@ showActionDialog(
   //     );
   //   },
   // );
+}
+
+class CommonUtils {
+  static void showSnackBar(String message, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(message),
+    ));
+  }
+
+  static void showSnackBarWithAction(String message, String actionText, Function() onAction, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(message),
+      action: SnackBarAction(
+        label: actionText,
+        onPressed: onAction,
+      ),
+    ));
+  }
+
+  // genereate random session id
+  static String generateRandomString(int len) {
+    var r = Random();
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890abcdefghijklmnopqrstuvwxyz!@#%^&*()_+';
+    return List.generate(len, (index) => chars[r.nextInt(chars.length)]).join();
+  }
 }

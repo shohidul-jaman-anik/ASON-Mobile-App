@@ -1,161 +1,154 @@
 class LlamaHistoryModel {
-  int statusCode;
-  bool success;
-  String message;
-  UserData data;
+  final int? statusCode;
+  final bool? success;
+  final String? message;
+  final Data? data;
 
   LlamaHistoryModel({
-    required this.statusCode,
-    required this.success,
-    required this.message,
-    required this.data,
+    this.statusCode,
+    this.success,
+    this.message,
+    this.data,
   });
 
-  factory LlamaHistoryModel.fromJson(Map<String, dynamic> json) {
+  LlamaHistoryModel copyWith({
+    int? statusCode,
+    bool? success,
+    String? message,
+    Data? data,
+  }) {
     return LlamaHistoryModel(
-      statusCode: json['statusCode'],
-      success: json['success'],
-      message: json['message'],
-      data: UserData.fromJson(json['data']),
+      statusCode: statusCode ?? this.statusCode,
+      success: success ?? this.success,
+      message: message ?? this.message,
+      data: data ?? this.data,
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'statusCode': statusCode,
-      'success': success,
-      'message': message,
-      'data': data.toJson(),
-    };
-  }
+  LlamaHistoryModel.fromJson(Map<String, dynamic> json)
+      : statusCode = json['statusCode'] as int?,
+        success = json['success'] as bool?,
+        message = json['message'] as String?,
+        data = (json['data'] as Map<String, dynamic>?) != null ? Data.fromJson(json['data'] as Map<String, dynamic>) : null;
+
+  Map<String, dynamic> toJson() => {'statusCode': statusCode, 'success': success, 'message': message, 'data': data?.toJson()};
 }
 
-class UserData {
-  String id;
-  String email;
-  String profile;
-  List<LlamaAiSession> llamaAiSessions;
+class Data {
+  final String? id;
+  final String? email;
+  final List<LlamaAiSessions>? llamaAiSessions;
 
-  UserData({
-    required this.id,
-    required this.email,
-    required this.profile,
-    required this.llamaAiSessions,
+  Data({
+    this.id,
+    this.email,
+    this.llamaAiSessions,
   });
 
-  factory UserData.fromJson(Map<String, dynamic> json) {
-    var sessionsFromJson = json['llamaAiSessions'] as List;
-    List<LlamaAiSession> sessionsList =
-        sessionsFromJson.map((i) => LlamaAiSession.fromJson(i)).toList();
-
-    return UserData(
-      id: json['_id'],
-      email: json['email'],
-      profile: json['profile'],
-      llamaAiSessions: sessionsList,
+  Data copyWith({
+    String? id,
+    String? email,
+    List<LlamaAiSessions>? llamaAiSessions,
+  }) {
+    return Data(
+      id: id ?? this.id,
+      email: email ?? this.email,
+      llamaAiSessions: llamaAiSessions ?? this.llamaAiSessions,
     );
   }
 
-  Map<String, dynamic> toJson() {
-    List<Map<String, dynamic>> sessionsList =
-        llamaAiSessions.map((i) => i.toJson()).toList();
+  Data.fromJson(Map<String, dynamic> json)
+      : id = json['_id'] as String?,
+        email = json['email'] as String?,
+        llamaAiSessions = (json['llamaAiSessions'] as List?)?.map((dynamic e) => LlamaAiSessions.fromJson(e as Map<String, dynamic>)).toList();
 
-    return {
-      '_id': id,
-      'email': email,
-      'profile': profile,
-      'llamaAiSessions': sessionsList,
-    };
-  }
+  Map<String, dynamic> toJson() => {'_id': id, 'email': email, 'llamaAiSessions': llamaAiSessions?.map((e) => e.toJson()).toList()};
 }
 
-class LlamaAiSession {
-  String id;
-  String user;
-  String sessionId;
-  List<Response> responses;
-  String createdAt;
-  int v;
+class LlamaAiSessions {
+  final String? id;
+  final String? user;
+  final String? sessionId;
+  final List<Responses>? responses;
+  final String? createdAt;
+  final int? v;
 
-  LlamaAiSession({
-    required this.id,
-    required this.user,
-    required this.sessionId,
-    required this.responses,
-    required this.createdAt,
-    required this.v,
+  LlamaAiSessions({
+    this.id,
+    this.user,
+    this.sessionId,
+    this.responses,
+    this.createdAt,
+    this.v,
   });
 
-  factory LlamaAiSession.fromJson(Map<String, dynamic> json) {
-    var responsesFromJson = json['responses'] as List;
-    List<Response> responsesList =
-        responsesFromJson.map((i) => Response.fromJson(i)).toList();
-
-    return LlamaAiSession(
-      id: json['_id'],
-      user: json['user'],
-      sessionId: json['sessionId'],
-      responses: responsesList,
-      createdAt: json['createdAt'],
-      v: json['__v'],
+  LlamaAiSessions copyWith({
+    String? id,
+    String? user,
+    String? sessionId,
+    List<Responses>? responses,
+    String? createdAt,
+    int? v,
+  }) {
+    return LlamaAiSessions(
+      id: id ?? this.id,
+      user: user ?? this.user,
+      sessionId: sessionId ?? this.sessionId,
+      responses: responses ?? this.responses,
+      createdAt: createdAt ?? this.createdAt,
+      v: v ?? this.v,
     );
   }
 
-  Map<String, dynamic> toJson() {
-    List<Map<String, dynamic>> responsesList =
-        responses.map((i) => i.toJson()).toList();
+  LlamaAiSessions.fromJson(Map<String, dynamic> json)
+      : id = json['_id'] as String?,
+        user = json['user'] as String?,
+        sessionId = json['sessionId'] as String?,
+        responses = (json['responses'] as List?)?.map((dynamic e) => Responses.fromJson(e as Map<String, dynamic>)).toList(),
+        createdAt = json['createdAt'] as String?,
+        v = json['__v'] as int?;
 
-    return {
-      '_id': id,
-      'user': user,
-      'sessionId': sessionId,
-      'responses': responsesList,
-      'createdAt': createdAt,
-      '__v': v,
-    };
-  }
+  Map<String, dynamic> toJson() =>
+      {'_id': id, 'user': user, 'sessionId': sessionId, 'responses': responses?.map((e) => e.toJson()).toList(), 'createdAt': createdAt, '__v': v};
 }
 
-class Response {
-  String response;
-  String prompt;
-  bool done;
-  int totalDuration;
-  int loadDuration;
-  String createdAt;
-  String id;
+class Responses {
+  final String? prompt;
+  final String? model;
+  final String? reply;
+  final String? totalTime;
+  final String? id;
 
-  Response({
-    required this.response,
-    required this.prompt,
-    required this.done,
-    required this.totalDuration,
-    required this.loadDuration,
-    required this.createdAt,
-    required this.id,
+  Responses({
+    this.prompt,
+    this.model,
+    this.reply,
+    this.totalTime,
+    this.id,
   });
 
-  factory Response.fromJson(Map<String, dynamic> json) {
-    return Response(
-      response: json['response'],
-      prompt: json['prompt'],
-      done: json['done'],
-      totalDuration: json['total_duration'],
-      loadDuration: json['load_duration'],
-      createdAt: json['created_at'],
-      id: json['_id'],
+  Responses copyWith({
+    String? prompt,
+    String? model,
+    String? reply,
+    String? totalTime,
+    String? id,
+  }) {
+    return Responses(
+      prompt: prompt ?? this.prompt,
+      model: model ?? this.model,
+      reply: reply ?? this.reply,
+      totalTime: totalTime ?? this.totalTime,
+      id: id ?? this.id,
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'response': response,
-      'prompt': prompt,
-      'done': done,
-      'total_duration': totalDuration,
-      'load_duration': loadDuration,
-      'created_at': createdAt,
-      '_id': id,
-    };
-  }
+  Responses.fromJson(Map<String, dynamic> json)
+      : prompt = json['prompt'] as String?,
+        model = json['model'] as String?,
+        reply = json['reply'] as String?,
+        totalTime = json['total_time'] as String?,
+        id = json['_id'] as String?;
+
+  Map<String, dynamic> toJson() => {'prompt': prompt, 'model': model, 'reply': reply, 'total_time': totalTime, '_id': id};
 }

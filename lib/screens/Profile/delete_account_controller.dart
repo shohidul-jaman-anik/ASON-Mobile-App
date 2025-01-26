@@ -9,22 +9,17 @@ class DeleteAccountController extends GetxController {
   sendDeleteAccountOTP() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
 
-    HttpClient apiClient = HttpClient(
-        appBaseUrl: ApiConstants.baseUrl, sharedPreferences: preferences);
-    apiClient.delete(
-        "${ApiConstants.deleteUserOTP}/${preferences.getString('userId')}");
+    HttpClient apiClient = HttpClient(appBaseUrl: ApiConstants.baseUrl, sharedPreferences: preferences);
+    apiClient.delete("${ApiConstants.deleteUserOTP}/${preferences.getString('userId')}");
   }
 
   deleteAccount(otp) async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
-    HttpClient apiClient = HttpClient(
-        appBaseUrl: ApiConstants.baseUrl, sharedPreferences: preferences);
+    HttpClient apiClient = HttpClient(appBaseUrl: ApiConstants.baseUrl, sharedPreferences: preferences);
     try {
-      var response = await apiClient.delete(
-          "${ApiConstants.deleteUser}/${preferences.getString('userId')}",
-          body: {
-            "otp": otp,
-          });
+      var response = await apiClient.post("${ApiConstants.deleteUser}/${preferences.getString('userId')}", body: {
+        "otp": otp,
+      });
       if (response['error'] == null) {
         Get.find<AuthController>().logout();
       } else {

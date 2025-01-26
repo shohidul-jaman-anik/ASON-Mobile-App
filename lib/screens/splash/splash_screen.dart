@@ -1,3 +1,4 @@
+import 'package:ason/screens/home/home_screen.dart';
 import 'package:ason/screens/onboard/onboarding_screen.dart';
 import 'package:ason/utils/pallet.dart';
 import 'package:flutter/foundation.dart';
@@ -14,13 +15,15 @@ import '../auth/controller/auth_controller.dart';
 class SplashScreen extends StatefulWidget {
   final SharedPreferences prefs = Get.find();
 
-   SplashScreen({super.key});
+  SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  bool isLogged = true;
+
   @override
   void initState() {
     di.init();
@@ -32,7 +35,11 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(
       const Duration(seconds: 2),
       () {
-        Get.to(()=>OnboardingScreen());
+        if (widget.prefs.getString('token') != null) {
+          Get.to(() => HomeScreen());
+        } else {
+          Get.to(() => OnboardingScreen());
+        }
       },
     );
   }
@@ -56,11 +63,24 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Image.asset(
-                      'assets/images/ason_logo.png',
-                      height: 105.h,
-                      color: Colors.black,
+                    Expanded(
+                      flex: 2,
+                      child: Image.asset(
+                        'assets/images/ason_logo.png',
+                        height: 70.h,
+                        color: Colors.black,
+                        scale: 0.8,
+                      ),
                     ),
+                    Expanded(
+                        flex: 1,
+                        child: Center(
+                          child: CircularProgressIndicator.adaptive(
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              isDark ? whiteColor : blackColor,
+                            ),
+                          ),
+                        ))
                   ],
                 ),
               ),

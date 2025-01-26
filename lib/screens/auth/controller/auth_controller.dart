@@ -1,3 +1,4 @@
+import 'package:ason/screens/history/controller/history_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,8 @@ import '../../splash/splash_screen.dart';
 import '../model/register_model.dart';
 import '../model/user_login.dart';
 import '../repo/auth_repo.dart';
+
+HistoryController historyController = Get.find();
 
 class AuthController extends GetxController implements GetxService {
   AuthController({required this.authRepo});
@@ -59,10 +62,11 @@ class AuthController extends GetxController implements GetxService {
           userId: user.id ?? "",
           email: email,
         );
+        historyController.fetchLlamaHistory();
+        historyController.update();
         return response;
       } else if (response.responseDesc != null || response.error != null) {
-        Get.snackbar('Authentication Error',
-            response.responseDesc ?? response.error ?? "",
+        Get.snackbar('Authentication Error', response.responseDesc ?? response.error ?? "",
             colorText: Colors.black, duration: const Duration(seconds: 1));
         return null;
       } else {
@@ -79,7 +83,7 @@ class AuthController extends GetxController implements GetxService {
   checkLogin(prefs) {
     final data = authRepo.checkLogin();
     if (data == null) {
-           // Get.to(() => HomeScreen());
+      // Get.to(() => HomeScreen());
       //Get.to(() => OnboardingScreen());
     } else {
       // authRepo.updateToken(token: data);

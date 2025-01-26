@@ -212,8 +212,7 @@ class _LoginScreenState extends State<LoginScreen> {
             obscureText: isObsecure,
             decoration: InputDecoration(
               suffixIcon: IconButton(
-                icon:
-                    Icon(!isObsecure ? Icons.visibility : Icons.visibility_off),
+                icon: Icon(!isObsecure ? Icons.visibility : Icons.visibility_off),
                 onPressed: () {
                   setState(() {
                     isObsecure = !isObsecure;
@@ -251,8 +250,8 @@ class _LoginScreenState extends State<LoginScreen> {
               return ElevatedButton(
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    Get.to(() => HomeScreen());
-                    // _login();
+                    // Get.to(() => HomeScreen());
+                    _login();
                   }
                 },
                 style: ElevatedButton.styleFrom(
@@ -368,8 +367,7 @@ class _LoginScreenState extends State<LoginScreen> {
             obscureText: isObsecure,
             decoration: InputDecoration(
               suffixIcon: IconButton(
-                icon:
-                    Icon(!isObsecure ? Icons.visibility : Icons.visibility_off),
+                icon: Icon(!isObsecure ? Icons.visibility : Icons.visibility_off),
                 onPressed: () {
                   setState(() {
                     isObsecure = !isObsecure;
@@ -418,8 +416,7 @@ class _LoginScreenState extends State<LoginScreen> {
             obscureText: isObsecure,
             decoration: InputDecoration(
               suffixIcon: IconButton(
-                icon:
-                    Icon(!isObsecure ? Icons.visibility : Icons.visibility_off),
+                icon: Icon(!isObsecure ? Icons.visibility : Icons.visibility_off),
                 onPressed: () {
                   setState(() {
                     isObsecure = !isObsecure;
@@ -496,9 +493,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   _login() {
-    Get.find<AuthController>()
-        .login(email: emailCtr.text.trim(), password: passCtr.text.trim())
-        .then((value) {
+    Get.find<AuthController>().login(email: emailCtr.text.trim(), password: passCtr.text.trim()).then((value) {
       if (value?.token?.isNotEmpty == true) {
         Get.to(() => HomeScreen());
       }
@@ -506,11 +501,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   _register() {
-    Get.find<AuthController>()
-        .register(
-            email: registerEmailCtr.text.trim(),
-            password: registerPassCtr.text.trim())
-        .then((value) {
+    Get.find<AuthController>().register(email: registerEmailCtr.text.trim(), password: registerPassCtr.text.trim()).then((value) {
       if (value != null) {
         showActionDialog(
             "User Registration",
@@ -529,6 +520,7 @@ class _LoginScreenState extends State<LoginScreen> {
           registerEmailCtr.clear();
           registerPassCtr.clear();
           confirmPassCtr.clear();
+          updateSwitchTap(true);
         });
       }
     });
@@ -563,18 +555,15 @@ class SwitchButtons extends StatelessWidget {
                   height: 45.h,
                   padding: const EdgeInsets.symmetric(vertical: 12.0),
                   decoration: BoxDecoration(
-                    color:
-                        isFirstButtonSelected ? Colors.black : whiteColor,
-                    borderRadius:
-                        const BorderRadius.horizontal(left: Radius.circular(8)),
+                    color: isFirstButtonSelected ? Colors.black : whiteColor,
+                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(8)),
                   ),
                   child: Center(
                     child: Text(
                       button1,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color:
-                            isFirstButtonSelected ? whiteColor : blackColor,
+                        color: isFirstButtonSelected ? whiteColor : blackColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -589,20 +578,15 @@ class SwitchButtons extends StatelessWidget {
                   height: 45.h,
                   padding: const EdgeInsets.symmetric(vertical: 12.0),
                   decoration: BoxDecoration(
-                    color: !isFirstButtonSelected
-                        ? blackColor
-                        : whiteColor,
-                    borderRadius: const BorderRadius.horizontal(
-                        right: Radius.circular(8)),
+                    color: !isFirstButtonSelected ? blackColor : whiteColor,
+                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(8)),
                   ),
                   child: Center(
                     child: Text(
                       button2,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: !isFirstButtonSelected
-                            ? whiteColor
-                            : blackColor,
+                        color: !isFirstButtonSelected ? whiteColor : blackColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

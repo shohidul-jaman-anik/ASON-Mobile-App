@@ -6,40 +6,46 @@ import '../model/gemma_history_model.dart';
 import '../model/llama_history_model.dart';
 import '../repo/chat_history_repo.dart';
 
+final Chathistoryrepo _repo = Get.find<Chathistoryrepo>();
+
 class HistoryController extends GetxController {
-  // final Chathistoryrepo _repo = Get.find<Chathistoryrepo>();
   var isLoading = false.obs;
-  var llamaChatHistory = <LlamaAiSession>[].obs;
+  var isLoading1 = false.obs;
+  var llamaChatHistory = <LlamaAiSessions>[].obs;
   var gemmaChatHistory = <Gemma2AiSessions>[].obs;
   Map<int, SlidableController> map = {};
 
-@override
+  @override
   onInit() {
     super.onInit();
-    // fetchLlamaHistory();
+    fetchLlamaHistory();
     // fetchGemmaHistory();
   }
 
-  // Future<List<LlamaAiSession>?> fetchLlamaHistory() async {
-  //   closeAllSlidable();
-  //   isLoading.value = true;
-  //   var userID = _repo.sharedPreferences.getString('userId') ?? "";
-  //   try {
-  //     LlamaHistoryModel llamaResponse = await _repo.fetchLlamaHistory(userID: userID);
-  //     isLoading.value = false;
-  //     if (llamaResponse.success == true ) {
-  //       llamaChatHistory.value = llamaResponse.data.llamaAiSessions.reversed.toList();
-  //       return llamaResponse.data.llamaAiSessions.reversed.toList();
-  //     } else {
-  //       isLoading.value = false;
-  //       // Get.snackbar("Error", respone.message , colorText: Colors.black);
-  //     }
-  //   } catch (e) {
-  //     isLoading.value = false;
-  //     // Get.snackbar("Error", e.toString(), colorText: Colors.black);
-  //   }
-  //   return null;
-  // }
+  Future<List<LlamaAiSessions>?> fetchLlamaHistory() async {
+    closeAllSlidable();
+    isLoading.value = true;
+    var userID = _repo.sharedPreferences.getString('userId') ?? "";
+    try {
+      LlamaHistoryModel llamaResponse = await _repo.fetchLlamaHistory(userID: userID);
+      if (llamaResponse.success == true) {
+        llamaChatHistory.value = llamaResponse.data!.llamaAiSessions!.reversed.toList();
+        update();
+        isLoading.value = false;
+        return llamaChatHistory;
+      } else {
+        isLoading.value = false;
+        // Get.snackbar("Error", llamaResponse.message.toString(), colorText: Colors.black);
+        update();
+      }
+    } catch (e) {
+      isLoading.value = false;
+      update();
+      // Get.snackbar("Error", e.toString(), colorText: Colors.black);
+      debugPrint("Error at history controller: $e");
+    }
+    return null;
+  }
 
   // Future<List<Gemma2AiSessions>?> fetchGemmaHistory() async {
   //   closeAllSlidable();
@@ -62,7 +68,6 @@ class HistoryController extends GetxController {
   //   return null;
   // }
 
-
   bool ifAnyDeleteButtonOpen() {
     for (var element in map.values) {
       if (element.actionPaneType.value == ActionPaneType.end) {
@@ -78,25 +83,25 @@ class HistoryController extends GetxController {
     }
   }
 
-  // Future<void> deleteLlamaChat(String sessionId) async {
-  //   try {
-  //     await _repo.deleteLlamaHistory(chatID: sessionId);
-  //    await fetchLlamaHistory();
-  //   } catch (e) {
-  //     // Handle errors if necessary
-  //
-  //     if (kDebugMode) {
-  //       print("Error deleting chat: $e");
-  //     }
-  //   }
-  // }
+  Future<void> deleteLlamaChat(String sessionId) async {
+    try {
+      await _repo.deleteLlamaHistory(chatID: sessionId);
+      await fetchLlamaHistory();
+    } catch (e) {
+      // Handle errors if necessary
+
+      if (kDebugMode) {
+        print("Error deleting chat: $e");
+      }
+    }
+  }
   // Future<void> deleteGemmaChat(String sessionId) async {
   //   try {
   //     await _repo.deleteGemmaHistory(chatID: sessionId);
   //    await fetchGemmaHistory();
   //   } catch (e) {
   //     // Handle errors if necessary
-  //
+
   //     if (kDebugMode) {
   //       print("Error deleting chat: $e");
   //     }

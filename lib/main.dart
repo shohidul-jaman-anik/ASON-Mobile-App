@@ -8,7 +8,6 @@ import 'package:get/get.dart';
 import 'package:ason/utils/di.dart' as di;
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await di.init();
@@ -17,8 +16,7 @@ void main() async {
     DeviceOrientation.portraitUp,
   ]);
   SharedPreferences prefs = await SharedPreferences.getInstance();
-   Get.put(
-      ThemeController());
+  Get.put(ThemeController());
 
   runApp(MyApp(prefs: prefs));
 }
@@ -43,7 +41,7 @@ class MyApp extends StatelessWidget {
             getPages: AppRoutes.routes,
             title: 'ASON',
             theme: contr.currentTheme,
-            home: SplashScreen(),
+            // home: SplashScreen(),
           );
         });
       },
