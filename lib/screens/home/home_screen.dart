@@ -9,7 +9,7 @@ import '../../theme/theme_controller.dart';
 import '../Chat/controller/chat_controller.dart';
 import '../Chat/views/chat_screen.dart';
 import '../Profile/account_screen.dart';
-import '../favorites/favorite_page.dart';
+
 import '../history/controller/history_controller.dart';
 import '../history/history_screen.dart';
 import 'nav_bar/gbutton.dart';
@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         },
                         child: const ChatScreen()),
                     const HistoryScreen(),
-                    const FavoritePage(),
+              
                     AccountScreen(
                       pref: prefs,
                     ),
@@ -126,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           gap: controller.currentIndex.value == 2 ? 2 : 8,
                           activeColor: isMidnight ? Colors.white : Colors.black,
                           tabMargin: EdgeInsets.symmetric(vertical: 5.h),
-                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                          padding: EdgeInsets.symmetric(horizontal: 35.w, vertical: 8.h),
                           duration: const Duration(milliseconds: 400),
                           tabBackgroundColor: isMidnight ? midnightBoxColor : Colors.grey[100]!,
                           color: Colors.white,
@@ -165,23 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               text: 'History',
                             ),
-                            GButton(
-                              leading: Image.asset(
-                                "assets/images/heart_icon.png",
-                                height: 30.h,
-                                width: 30.w,
-                                color: controller.currentIndex.value == 2
-                                    ? isMidnight
-                                        ? Colors.white
-                                        : Colors.black
-                                    : isNeutral
-                                        ? Colors.black
-                                        : isWolverine
-                                            ? wolverineYellow
-                                            : Colors.white,
-                              ),
-                              text: 'Favorites',
-                            ),
+                
                             GButton(
                               leading: Image.asset(
                                 "assets/images/profile.png",

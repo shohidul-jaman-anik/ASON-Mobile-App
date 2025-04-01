@@ -137,7 +137,7 @@ class _AccountScreenState extends State<AccountScreen> {
                       () {
                         showActionDialog(
                             "Delete Account",
-                            "Do you want to delete your account?",
+                            "Are you sure you want\n to delete your account?",
                             "Delete",
                             context,
                             isDark,

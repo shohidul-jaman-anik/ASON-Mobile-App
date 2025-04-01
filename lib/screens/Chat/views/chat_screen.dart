@@ -113,15 +113,15 @@ class ChatScreen extends StatelessWidget {
           appBar: AppBar(
             automaticallyImplyLeading: false,
             backgroundColor: CupertinoColors.black,
-            leading: IconButton(
-              icon: const Icon(
-                Icons.swipe_down_outlined,
-                color: Colors.white,
-              ),
-              onPressed: () {
-                chatController.scrollToBottom();
-              },
-            ),
+            // leading: IconButton(
+            //   icon: const Icon(
+            //     Icons.swipe_down_outlined,
+            //     color: Colors.white,
+            //   ),
+            //   onPressed: () {
+            //     chatController.scrollToBottom();
+            //   },
+            // ),
             title: Text(
               'Chat',
 
@@ -360,7 +360,7 @@ class ChatScreen extends StatelessWidget {
                                 }
                               },
                               decoration: InputDecoration(
-                                hintText: 'Search anything',
+                                hintText: 'Message ason',
                                 hintStyle: normalText.copyWith(
                                   color: isDark || isMidnight ? whiteColor : blackColor,
                                 ),

@@ -1,10 +1,6 @@
-import 'dart:io';
 
-import 'package:ason/screens/auth/repo/auth_repo.dart';
-import 'package:ason/screens/outstanding/outstanding_screen.dart';
-import 'package:ason/utils/http_client.dart';
 import 'package:ason/utils/pallet.dart';
-import 'package:ason/utils/responsive.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -15,7 +11,7 @@ import '../../utils/text_styles.dart';
 import '../auth/Views/register_screen.dart';
 import '../history/controller/history_controller.dart';
 import '../home/home_screen.dart';
-import 'package:http/http.dart' as http;
+
 
 class OnboardingScreen extends StatefulWidget {
   final SharedPreferences prefs = Get.find();
@@ -77,9 +73,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             // 200.hight,
             const Spacer(),
             Image.asset(
-              'assets/images/ason_logo.png',
+              'assets/images/ason_text_logo.png',
               color: Colors.black,
-              height: 200,
+              height: 55,
             ),
             const Spacer(),
             Container(
@@ -95,25 +91,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 10.h),
+                  // SizedBox(height: 10.h),
                   Image.asset(
-                    'assets/images/ason_text_logo.png',
-                    height: 50.h,
+                    'assets/images/ason_logo.png',
+                    height: 80.h,
                     color: whiteColor,
+                    
                   ),
-                  // Text(
-                  //   'Welcome to inso',
-                  //   style: normalText.copyWith(
-                  //     color: Colors.white,
-                  //     fontSize: 20,
-                  //   ),
-                  // ),
-                  SizedBox(height: 20.h),
-                  Image.asset(
-                    'assets/images/ason_tagline.png',
-                    height: 50.h,
-                    color: whiteColor,
+          
+                  // SizedBox(height: 20.h),
+
+                          Text(
+                    'Real-Time AI',
+                    style: normalText.copyWith(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
+                
                   //                 Text(
                   //                   '''Private and secure artificial intelligence.
                   // Chats automatically delete after 30 days.
@@ -161,7 +157,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             )
                           : Text(
                               'Get Started',
-                              style: boldText.copyWith(color: blackColor, fontSize: 16.sp, fontWeight: FontWeight.w600),
+      style: normalText.copyWith(
+                      color: Colors.black,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
                             ),
                     ),
                   ),

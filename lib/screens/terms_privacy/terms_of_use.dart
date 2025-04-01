@@ -63,31 +63,31 @@ class TermsOfUse extends StatelessWidget {
               const Heading('1. Acceptance of Terms'),
               SizedBox(height: 10.h),
               const Body(
-                  'By accessing or using the inso website or mobile app, you agree to be bound by these Terms of Use and our Privacy Policy.'),
+                  'By accessing or using the ason website or mobile app, you agree to be bound by these Terms of Use and our Privacy Policy.'),
               SizedBox(height: 20.h),
               const Heading('2. User Conduct'),
               SizedBox(height: 10.h),
               const Body(
-                  'You agree to use inso only for lawful purposes and in compliance with all applicable laws and regulations. You must not use our services to create, store, or share any content that is illegal, harmful, or infringes upon the rights of others.'),
+                  'You agree to use ason only for lawful purposes and in compliance with all applicable laws and regulations. You must not use our services to create, store, or share any content that is illegal, harmful, or infringes upon the rights of others.'),
               SizedBox(height: 20.h),
               const Heading('3. Intellectual Property'),
               SizedBox(height: 10.h),
               const Body(
-                  'Inso and its original content, features, and functionality are owned by us and are protected by international copyright, trademark, patent, trade secret, and other intellectual property or proprietary rights laws.'),
+                  'Ason and its original content, features, and functionality are owned by us and are protected by international copyright, trademark, patent, trade secret, and other intellectual property or proprietary rights laws.'),
               SizedBox(height: 20.h),
               const Heading('4. Disclaimer of Warranties'),
               SizedBox(height: 10.h),
               const Body(
-                  'Inso is provided on an "as is" and "as available" basis. We do not guarantee that our services will be uninterrupted, error-free, or completely secure.'),
+                  'Ason is provided on an "as is" and "as available" basis. We do not guarantee that our services will be uninterrupted, error-free, or completely secure.'),
               SizedBox(height: 20.h),
               const Heading('5. Limitation of Liability'),
               SizedBox(height: 10.h),
               const Body(
-                  'To the fullest extent permitted by law, inso shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or relating to your use of our services.'),
+                  'To the fullest extent permitted by law, ason shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or relating to your use of our services.'),
               SizedBox(height: 20.h),
               const Heading('6. Termination'),
               const Body(
-                  'We reserve the right to terminate or suspend your access to inso at any time and without prior notice if we believe you have violated these Terms of Use.'),
+                  'We reserve the right to terminate or suspend your access to ason at any time and without prior notice if we believe you have violated these Terms of Use.'),
               SizedBox(height: 20.h),
               const Heading('7. Governing Law'),
               SizedBox(height: 10.h),
@@ -95,7 +95,7 @@ class TermsOfUse extends StatelessWidget {
                   'These Terms of Use shall be governed by and construed in accordance with the laws of Oakland County, Michigan.'),
               SizedBox(height: 20.h),
               const Body(
-                  'By using inso, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use.'),
+                  'By using ason, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use.'),
               SizedBox(height: 20.h),
             ],
           ),
